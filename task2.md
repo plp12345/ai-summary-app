@@ -15,6 +15,19 @@ Test the app in your local development environment, then deploy the app to Verce
 
 > [your steps and screenshots go here]
 
+1.Set up Supabase Storage bucket
+![alt text](<截屏2026-02-26 19.09.57.png>)
+
+2.Configure AI API key using environment variables
+![alt text](bf1ab66a2c5c4dde2f59d7db78b3974a.jpg)
+
+3.Run the app in the local development environment
+![alt text](<截屏2026-02-26 21.40.05-1.png>)
+
+4.Upload, list, and delete documents using Supabase Object Store
+![alt text](<截屏2026-02-26 21.40.05-2.png>)
+![alt text](<截屏2026-02-26 21.40.22.png>)
+
 ## Section 7: AI Summary for documents
 **Requirements:**  
 - **Note:** The detailed requirement will be discussed in week 4 lecture.
@@ -31,6 +44,21 @@ Test the app in your local development environment, then deploy the app to Verce
 
 > [your steps and screenshots go here]
 
+1.Add AI summary feature and protect API keys
+![alt text](<截屏2026-02-26 22.02.58.png>)
+
+2.Configure AI API key using environment variables
+![alt text](bf1ab66a2c5c4dde2f59d7db78b3974a.jpg)
+
+3.Test AI summary on document
+![alt text](<截屏2026-02-26 22.03.05.png>)
+![alt text](<截屏2026-02-26 22.07.40.png>)
+![alt text](<截屏2026-02-27 14.01.38.png>)
+
+4.Verify database integration in the deployed environment
+![alt text](<截屏2026-02-27 13.59.37.png>)
+![alt text](<截屏2026-02-27 14.02.16.png>)
+![alt text](<截屏2026-02-27 14.02.28.png>)
 
 ## Section 8: Database Integration with Supabase  
 **Requirements:**  
@@ -44,6 +72,12 @@ Test the app in your local development environment, then deploy the app to Verce
 
 > [your steps and screenshots go here]
 
+1.Create a metadata table in Supabase Postgres
+![alt text](<截屏2026-02-27 13.16.12.png>)
+
+2.Test database insert and update in the local environment
+![alt text](<截屏2026-02-27 13.25.27-1.png>)
+![alt text](<截屏2026-02-27 13.24.13.png>)
 
 ## Section 9: Additional Features [OPTIONAL]
 Implement at least one additional features that you think is useful that can better differentiate your app from others. Describe the feature that you have implemented and provide a screenshot of your app with the new feature.

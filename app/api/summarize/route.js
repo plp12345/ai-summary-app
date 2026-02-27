@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { supabase } from "../../../lib/supabaseServer";
 
 const BUCKET_NAME = "documents";
+const META_TABLE = "documents_meta"; // Postgres 表名
 
 function simpleRuleSummary(text) {
   const cleaned = text.replace(/\s+/g, " ").trim();
@@ -118,6 +119,23 @@ export async function POST(request) {
         { error: "AI 没有返回摘要内容，请稍后重试" },
         { status: 500 }
       );
+    }
+
+    // 将摘要写入 Postgres 表（Section 8）
+    try {
+      const { error: dbError } = await supabase
+        .from(META_TABLE)
+        .update({
+          summary,
+          summary_updated_at: new Date().toISOString(),
+        })
+        .eq("storage_path", path);
+
+      if (dbError) {
+        console.error("Supabase DB update error", dbError);
+      }
+    } catch (e) {
+      console.error("Unexpected DB update error", e);
     }
 
     return NextResponse.json({ summary });

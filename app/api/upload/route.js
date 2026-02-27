@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { supabase } from "../../../lib/supabaseServer";
 
-const BUCKET_NAME = "documents"; // 你在 Supabase 中创建的 bucket 名称
+const BUCKET_NAME = "documents"; // Storage bucket 名称
+const META_TABLE = "documents_meta"; // Postgres 表名，用于存储文档与摘要信息
 
 export async function POST(request) {
   try {
@@ -34,6 +35,21 @@ export async function POST(request) {
         { error: "上传到 Supabase 失败" },
         { status: 500 }
       );
+    }
+
+    // 将文件元信息写入 Postgres 数据库（Section 8）
+    try {
+      const { error: dbError } = await supabase.from(META_TABLE).insert({
+        storage_path: data.path,
+        file_name: file.name,
+        file_size: typeof file.size === "number" ? file.size : null,
+      });
+
+      if (dbError) {
+        console.error("Supabase DB insert error", dbError);
+      }
+    } catch (e) {
+      console.error("Unexpected DB insert error", e);
     }
 
     return NextResponse.json({ path: data.path, fileName });
